@@ -10,6 +10,32 @@
   月下鲸 · 64 × 52 · 17 色 · 1,604 个着色单元格
 </p>
 
+## 用 Skill 生成像素画
+
+[完整离线包 · 网页与 Skill](https://github.com/puzx190439854-collab/pixel-sheet/raw/refs/heads/main/dist/pixel-sheet-bundle.zip) · [仅下载 Skill](https://github.com/puzx190439854-collab/pixel-sheet/raw/refs/heads/main/dist/pixel-sheet-skill.zip) · [查看 SKILL.md](skills/pixel-sheet/SKILL.md)
+
+想让助手直接绘制、修改并检查格子，可以把下面这句话交给支持安装 Skill 的 Codex。
+
+> 请从 https://github.com/puzx190439854-collab/pixel-sheet 安装 `skills/pixel-sheet` 目录中的 Skill。
+
+也可以解压独立包，把包含 `SKILL.md` 的整个 `pixel-sheet` 目录放入本地助手的技能目录。注意保留 `scripts`、`assets` 和 `agents` 三个子目录。在新对话里试试以下指令。
+
+> 用 $pixel-sheet 把这张角色图转绘成 96 格高、最多 24 色的透明像素画。保留人物的眼神与衣服图案，逐格调整轮廓，交付 Excel、原尺寸 PNG 和 8 倍预览。
+
+> 用 $pixel-sheet 画一枚 16 × 16 的四芒星。金色，透明底，四周留一格。请回读 Excel 核对每一格。
+
+### 在终端直接运行
+
+使用 Node.js 20 或更高版本。PNG、JSON 与 XLSX 不需要安装 npm 包。读取 JPG 或 WebP 还需要 ImageMagick 7。下列命令从完整项目根目录运行。使用独立包时，在 `pixel-sheet` 目录中把脚本路径换成 `scripts/pixel-sheet.cjs`。
+
+```sh
+node skills/pixel-sheet/scripts/pixel-sheet.cjs --demo --out out-moon
+node skills/pixel-sheet/scripts/pixel-sheet.cjs examples/moon.xlsx --out out-cells
+node skills/pixel-sheet/scripts/pixel-sheet.cjs out-moon/grid.json --scale 4 --out out-edited
+```
+
+每次选一个新目录以保护已有文件。打开 `out-moon/grid.json`，可通过字符更改形状、通过调色板更改颜色。也可以在 Excel 中修改 `sprite.xlsx` 后再次作为输入。脚本会自动回读新生成的工作簿、字符点阵和两张 PNG，逐像素核对后才报告 `verified`。图案是否保留神态、轮廓是否清晰，仍需要看图判断。
+
 ## 先试着改一颗星星
 
 1. 下载 ZIP，解压整个目录。用新版 Chrome 或 Edge 打开 `index.html`，无需安装依赖或登录。
@@ -59,6 +85,10 @@
 浏览器手动验证可先导出示例的 1× PNG，再导出 Excel。把工作簿拖回画室，再保存一张 1× PNG。解码后比较两个 RGBA 数组，应逐字节一致。PNG 文件本身可能因压缩方式不同而有不同的字节内容。
 
 ## English
+
+[Web editor + skill](https://github.com/puzx190439854-collab/pixel-sheet/raw/refs/heads/main/dist/pixel-sheet-bundle.zip) · [Standalone skill](https://github.com/puzx190439854-collab/pixel-sheet/raw/refs/heads/main/dist/pixel-sheet-skill.zip) · [Skill instructions](skills/pixel-sheet/SKILL.md)
+
+For Codex, install the `skills/pixel-sheet` directory with its scripts and assets. Try `$pixel-sheet Draw a gold 16×16 star with a transparent border and verify the workbook against the PNG.` To run without an agent, use Node.js 20+ and run `node skills/pixel-sheet/scripts/pixel-sheet.cjs --demo --out out-moon-demo` from the project root. The demo draws the Moon Tide whale. PNG, grid JSON and XLSX work offline with Node alone. JPEG and WebP need ImageMagick 7.
 
 **Pixel Sheet** is a local, spreadsheet-based pixel art editor. Each solid cell fill stores one pixel. An unfilled cell is transparent. The app supports original grid drawings and palette reduction for images created elsewhere, including AI artwork.
 

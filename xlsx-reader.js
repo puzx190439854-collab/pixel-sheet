@@ -70,7 +70,7 @@ async function openBook(bytes){
 }
 
 // A sheet with a dimension at A1 keeps the transparent margin around a sprite.
-// With no dimension, keep the full range down to the last painted cell.
+// Some exporters only specify the extra transparent rows and columns as layout.
 function point(ref) {
  const m=/^([A-Z]{1,3})([1-9]\d*)$/.exec(ref)
  if (!m) return null
@@ -93,6 +93,16 @@ return async function readPixelSheet(file) {
  }
  const ref=point((attr(one(xml,'dimension'),'ref')||'').split(':').pop())
  if (ref) {w=Math.max(w,ref[0]);h=Math.max(h,ref[1])}
+ else {
+  for(const c of nodes(xml,'col')){
+   const end=Number(attr(c,'max'))
+   if(attr(c,'width') && end<=256) w=Math.max(w,end)
+  }
+  for(const r of nodes(xml,'row')){
+   const end=Number(attr(r,'r'))
+   if(attr(r,'ht') && end<=256) h=Math.max(h,end)
+  }
+ }
  check(w&&h,'第一张工作表没有可用的填色区域。')
  check(w<=256&&h<=256,'第一张工作表的画布超过了 256 × 256 格。')
  const data=new Uint8ClampedArray(w*h*4)

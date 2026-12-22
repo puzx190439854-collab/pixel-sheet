@@ -1,0 +1,4 @@
+interface:
+  display_name: "Pixel Sheet 方格画室"
+  short_description: "把参考图或字符点阵转绘为可编辑的 Excel 像素画和透明 PNG"
+  default_prompt: "用 $pixel-sheet 将这张参考图转绘成逐格像素画，修整轮廓后导出 Excel、原尺寸 PNG 和 8 倍预览。"
