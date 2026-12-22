@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file: blob:; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; style-src 'self' file: 'unsafe-inline'; script-src 'self' file:">
+<title>Pixel Sheet · 方格画室</title>
+<link rel="stylesheet" href="studio.css">
+</head>
+<body>
+<header>
+ <svg width="36" height="36" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path fill="#24483d" d="M1 0h8v1h1v1h1v1h1v8h-1v1H1v-1H0V1h1z"/><path fill="#b8ef89" d="M2 2h2v2H2zM5 2h2v2H5zM2 5h2v2H2zM5 5h2v2H5zM2 8h2v2H2z"/><path fill="#faffea" d="M8 5h2v2H8zM5 8h2v2H5z"/></svg>
+ <strong>Pixel Sheet</strong><span class="muted">方格画室</span>
+ <button id="sample">载入示例</button><button class="primary" id="open">打开图片或 Excel</button>
+ <input type="file" hidden id="upload" accept=".png,.jpg,.jpeg,.webp,.xlsx">
+</header>
+<main>
+ <section>
+  <div class="title"><b id="name">月下鲸</b><small id="info"></small></div>
+  <div id="stage"><div id="field"><canvas id="art" width="1" height="1" aria-label="像素画布"></canvas></div></div>
+  <div class="tools">
+   <button id="brush" class="on">画笔</button><button id="rubber">橡皮</button><button id="pipette">取色</button>
+   <button id="undo">撤销</button>
+   <label><input id="grid" type="checkbox"> 网格</label>
+  </div>
+  <p id="status" role="status">拖入图片或工作簿，也可以直接在画布上修改示例。</p>
+ </section>
+ <aside>
+  <h2>画布</h2>
+  <div class="row inputs">
+   <label>宽度<input id="width" type="number" min="1" max="256"></label>
+   <label>高度<input id="height" type="number" min="1" max="256"></label>
+   <label>色数上限<input id="colors" type="number" min="2" max="128" value="32"></label>
+  </div>
+  <label class="scale">透明阈值 <output id="limit">128</output><input type="range" id="alpha" min="0" max="255" value="128"></label>
+  <div class="row"><button id="blank">新建空白</button><button id="convert">按原图重新生成</button></div>
+  <hr>
+  <h2>调色板 <small id="count"></small><input type="color" id="ink" aria-label="自选颜色" value="#344678"></h2>
+  <div id="swatches"></div>
+  <hr>
+  <h2>导出</h2>
+  <div class="row"><button id="book">Excel 方格</button><select id="zoom" aria-label="PNG 倍率">
+  <option value="1">1×</option><option value="2">2×</option><option value="4">4×</option><option value="8" selected>8×</option><option value="12">12×</option></select><button class="primary" id="png">保存 PNG</button></div>
+  <p id="result" class="muted"></p>
+  <p class="note">每格对应一个像素。Excel 中用纯色填充上色，选择「无填充」恢复透明，再打开工作簿即可导出。</p>
+ </aside>
+</main>
+<footer><span>本地处理 · 不上传文件</span><span>支持 PNG / JPG / WebP / XLSX</span></footer>
+<script src="demo.js"></script>
+<script src="engine.js"></script>
+<script src="xlsx-reader.js"></script>
+<script src="xlsx-writer.js"></script>
+<script src="studio.js"></script>
+</body>
+</html>
