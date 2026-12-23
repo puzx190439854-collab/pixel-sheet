@@ -10,6 +10,12 @@
   月下鲸 · 64 × 52 · 17 色 · 1,604 个着色单元格
 </p>
 
+## 研发札记 / Research notes
+
+- [2026-12-22 至 12-23：像素级视频重建、感知重建与媒体标记实验](research/2026-12-22-23/README.md) · [历史实测指标 JSON](research/2026-12-22-23/metrics.json)
+
+  探索档案：记录不同重建管线的正确性、性能、局限和待验证方向；不代表正式编辑器的新功能。
+
 ## 用 Skill 生成像素画
 
 [完整离线包 · 网页与 Skill](https://github.com/puzx190439854-collab/pixel-sheet/raw/refs/heads/main/dist/pixel-sheet-bundle.zip) · [仅下载 Skill](https://github.com/puzx190439854-collab/pixel-sheet/raw/refs/heads/main/dist/pixel-sheet-skill.zip) · [查看 SKILL.md](skills/pixel-sheet/SKILL.md)
