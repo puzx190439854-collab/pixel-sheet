@@ -10,6 +10,17 @@
   月下鲸 · 64 × 52 · 17 色 · 1,604 个着色单元格
 </p>
 
+## PixelSheet 2.0 · 技术演进 / Technical development
+
+2.0 将原来的逐格编辑实验扩展为本地二维分层合成与程序化动画引擎。新开发项目与本仓库的早期浏览器版分开保存；以下是技术成果概览，不代表公开发行的 2.0 下载包。
+
+- **Image:** editable bitmap, text and mask layers; pixel-level editing and PNG / PSD / Excel workflows.
+- **Motion:** editable timeline, procedural deformation and lighting, and offline MP4 export.
+- **Engine:** local Node.js pipeline, CPU fallback and optional native accelerators.
+- **Verification:** source snapshot, frame-level QA, reproducibility records and SHA-256 manifests are maintained in a private development archive.
+
+公开仓库继续保留原先的像素编辑器与研发札记。新版源素材、原始工程及完整 Windows 包不公开分发。
+
 ## 研发札记 / Research notes
 
 - [2026-12-22 至 12-23：像素级视频重建、感知重建与媒体标记实验](research/2026-12-22-23/README.md) · [历史实测指标 JSON](research/2026-12-22-23/metrics.json)
