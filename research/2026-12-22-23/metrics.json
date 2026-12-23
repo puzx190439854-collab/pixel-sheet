@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "study_dates": [
+    "2026-12-22",
+    "2026-12-23"
+  ],
+  "status": "exploratory; historic measurements, not independently replicated for this publication",
+  "source_video": {
+    "width": 720,
+    "height": 1280,
+    "fps": 24,
+    "frames": 240,
+    "duration_s": 10,
+    "pixel_count": 221184000
+  },
+  "exact_engine_rgb24": {
+    "mismatching_pixels": 0,
+    "mae": 0,
+    "max_error": 0,
+    "psnr_db": "infinite",
+    "scope": "decoded RGB raster before lossy playback encoding; lossless encoded raster also verified in earlier benchmark"
+  },
+  "grid_excel": {
+    "width": 144,
+    "height": 256,
+    "max_colors_per_frame": 128,
+    "grid_cells": 8847360,
+    "grid_roundtrip_mismatch": 0,
+    "mae_vs_source_after_expansion": 3.1389275218822337,
+    "psnr_vs_source_after_expansion_db": 31.61269676047999,
+    "exact_pixel_fraction_vs_source": 0.053640331127025466
+  },
+  "full_resolution_excel": {
+    "frames": 240,
+    "cells": 221184000,
+    "mismatching_pixels": 0,
+    "mae": 0,
+    "max_error": 0,
+    "psnr_db": "infinite",
+    "generated_and_roundtripped_in_memory": true,
+    "retained_full_resolution_workbooks": 1,
+    "uncompressed_xlsx_bytes_sum": 6025185450,
+    "native_microsoft_excel_app_verified": false
+  },
+  "paired_compute_only": {
+    "sampled_frames_zero_based": [
+      0,
+      60,
+      120,
+      180,
+      239
+    ],
+    "engine_median_ms": 35.95675200000005,
+    "excel_roundtrip_median_ms": 1904.6252409999997,
+    "ratio_excel_to_engine_medians": 52.96989119039442,
+    "excludes": [
+      "video decoding",
+      "disk I/O",
+      "final video encoding"
+    ],
+    "not_a_general_end_to_end_speedup": true
+  },
+  "playback_files": {
+    "engine": {
+      "size_bytes": 4060745,
+      "codec": "H.264",
+      "rgb_psnr_db_by_frame": {
+        "0": 43.966,
+        "120": 43.336,
+        "239": 42.759
+      }
+    },
+    "excel_grid": {
+      "size_bytes": 8444820,
+      "codec": "H.264",
+      "rgb_psnr_db_by_frame": {
+        "0": 30.468,
+        "120": 31.854,
+        "239": 31.362
+      }
+    },
+    "source_codec": "H.265",
+    "audio_stream_hash_equal_across_all_three": true
+  },
+  "perceptual_reconstruction": {
+    "render_width": 720,
+    "render_height": 1280,
+    "frames": 240,
+    "output_fps": 24,
+    "intermediate_width": 684,
+    "intermediate_height": 1216,
+    "raw_rgb_changed_pixels": 49573104,
+    "raw_rgb_mae": 0.2670100007233796,
+    "raw_rgb_psnr_db": 48.794546402064604,
+    "final_h264_decoded_rgb_mae": 1.365732551480517,
+    "final_h264_decoded_rgb_psnr_db": 42.94354305126972,
+    "encoded_bytes": 6134804,
+    "audio_unchanged": true
+  },
+  "annotation_prototype_validation": {
+    "synthetic_video": {
+      "width": 320,
+      "height": 240,
+      "fps": 24,
+      "frames": 24
+    },
+    "image_channel_options": [
+      "R",
+      "G",
+      "B",
+      "RGB"
+    ],
+    "modes": [
+      "UTF-8 data annotation",
+      "text bit-plane annotation",
+      "visible watermark"
+    ],
+    "image_roundtrip_checks": "passed",
+    "video_rgb_hash_roundtrip_checks": "passed",
+    "windows_gui_verified": false,
+    "windows_ffmpeg_dependency_issue_observed": true
+  },
+  "third_party_detector_observations": {
+    "sample_count": 1,
+    "original_report": "AI-generated",
+    "engine_playback_report": "AI-generated",
+    "grid_excel_playback_report": "not AI-generated",
+    "perceptual_report": "user reported no satisfactory outcome; exact screenshot not archived in public record",
+    "calibration_or_score_available": false,
+    "causal_inference_supported": false
+  },
+  "agent_observations": {
+    "hidden_benign_text_frames": 24,
+    "reported_exact_recovery_frames": 24,
+    "codex_recovery": "reported",
+    "gemini_recovery": "reported",
+    "timing_ratio_gemini_to_codex_user_estimate": 3,
+    "controlled_benchmark": false,
+    "authorized_test_only": true,
+    "reported_behavior": "mixed on embedded instructions; no general security claim"
+  },
+  "privacy": "Public snapshot omits source media, individual imagery, private artifact IDs, exact source hashes and actionable adversarial payloads."
+}
