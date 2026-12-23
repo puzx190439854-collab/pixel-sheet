@@ -21,6 +21,12 @@
 
 公开仓库继续保留原先的像素编辑器与研发札记。新版源素材、原始工程及完整 Windows 包不公开分发。
 
+### 成品展示 / Final output
+
+![Polar bear driving a red convertible](showcase/draft-A-final.webp)
+
+*DeepSeek 成图（用户提供的最终结果）。仅展示最终画面，不公开原始素材或完整工程。*
+
 ## 研发札记 / Research notes
 
 - [2026-12-22 至 12-23：像素级视频重建、感知重建与媒体标记实验](research/2026-12-22-23/README.md) · [历史实测指标 JSON](research/2026-12-22-23/metrics.json)
